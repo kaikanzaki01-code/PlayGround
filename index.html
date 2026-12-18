@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#101210" />
+  <title>THE LAST TOY — A Fábrica Esquecida</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="scene" aria-label="Cena 3D do jogo"></canvas>
+    <div class="film-grain"></div>
+    <div class="vignette"></div>
+    <div id="menu" class="screen visible">
+      <div class="menu-top"><span class="brand-mark">HD<span>®</span></span><span class="menu-kicker">ARQUIVO 098 — FITA ENCONTRADA</span></div>
+      <div class="title-wrap"><p class="eyebrow">UMA EXPERIÊNCIA DE TERROR ORIGINAL</p><h1>THE LAST<br><i>TOY</i></h1><p class="subtitle">A FÁBRICA ESQUECIDA</p></div>
+      <div class="menu-actions"><button id="new-game" class="btn-primary"><span>▶</span> NOVO JOGO</button><button id="continue-game" class="menu-link">CONTINUAR <b>↗</b></button><button id="open-settings" class="menu-link">CONFIGURAÇÕES <b>＋</b></button></div>
+      <div class="menu-foot"><span>HAPPY DREAMS TOYS · DESDE 1964</span><span>CAPÍTULO 01 — A FÁBRICA ESQUECIDA</span></div>
+      <div class="menu-shadow-title">HAPPY<br>DREAMS</div>
+    </div>
+    <section id="settings" class="modal hidden"><div class="modal-card"><button class="close-modal" data-close="settings">×</button><p class="eyebrow">PREFERÊNCIAS</p><h2>CONFIGURAÇÕES</h2><label>VOLUME <input id="volume" type="range" min="0" max="100" value="45"></label><label>SENSIBILIDADE <input id="sensitivity" type="range" min="3" max="20" value="9"></label><label class="toggle-row">LEGENDAS <input id="captions" type="checkbox" checked></label><label class="toggle-row">QUALIDADE ALTA <input id="quality" type="checkbox" checked></label><p class="settings-note">WASD mover · mouse olhar · E interagir · Shift correr · C agachar · Q esconder</p></div></section>
+    <div id="hud" class="hidden">
+      <div class="hud-top"><div class="chapter-tag"><span class="live-dot"></span> CAPÍTULO 01 <b>/</b> A FÁBRICA ESQUECIDA</div><div class="tape-counter"><span>▣</span> <b id="tape-count">00</b><small>FITAS</small></div></div>
+      <div class="objective"><span class="objective-label">OBJETIVO ATUAL</span><div id="objective-text">Encontre a entrada da fábrica</div><div class="objective-sub" id="objective-sub">A recepção está em silêncio.</div></div>
+      <div class="crosshair"><i></i><i></i></div>
+      <div id="interact-hint" class="interact-hint hidden"><kbd>E</kbd><span>INTERAGIR</span></div>
+      <div class="inventory"><div class="inventory-label">INVENTÁRIO</div><div class="item-slot"><span class="item-icon">◈</span><b id="fuse-count">0</b><small>FUSÍVEIS</small></div><div class="item-slot"><span class="item-icon tape-icon">▣</span><b id="tape-small">0</b><small>FITAS VHS</small></div></div>
+      <div id="toast" class="toast"></div>
+      <div id="caption" class="caption"></div>
+      <div id="danger" class="danger-overlay"></div>
+      <div id="hide-label" class="hide-label">ESCONDIDO <span>· FIQUE EM SILÊNCIO</span></div>
+      <div id="touch-controls" class="hidden"><div class="stick-zone" id="stick-zone"><div class="stick-base"><div id="stick-knob"></div></div></div><div class="touch-actions"><button id="touch-interact">E</button><button id="touch-run">CORRER</button><button id="touch-crouch">AGACHAR</button><button id="touch-hide">ESCONDER</button></div><div id="look-zone"></div></div>
+      <button id="pause-button" aria-label="Pausar">Ⅱ</button>
+    </div>
+    <div id="pause" class="screen pause-screen hidden"><div class="pause-card"><p class="eyebrow">A FÁBRICA NÃO ESPERA</p><h2>PAUSADO</h2><button id="resume" class="btn-primary">VOLTAR À EXPLORAÇÃO</button><button id="pause-settings" class="menu-link">CONFIGURAÇÕES</button><button id="return-menu" class="menu-link">VOLTAR AO MENU</button></div></div>
+    <div id="chapter-card" class="screen chapter-card hidden"><p class="chapter-number">CAPÍTULO 01</p><h2>A FÁBRICA<br><i>ESQUECIDA</i></h2><p id="chapter-copy">O portão fechou em 1998.<br>Alguém ainda está lá dentro.</p><div class="chapter-rule"></div><span>HAPPY DREAMS TOYS · EST. 1964</span></div>
+    <div id="ending" class="screen ending hidden"><p class="eyebrow">FIM DO CAPÍTULO 01</p><h2>O ÚLTIMO<br><i>BRINQUEDO</i></h2><p>A porta se fechou atrás de você.<br>Do outro lado, alguma coisa riu.</p><div class="ending-tape">FITA 01 — “NÃO ACORDE O REI”</div><button id="ending-menu" class="btn-primary">VOLTAR AO INÍCIO</button></div>
+    <div id="loading-error" class="error-message hidden">Não foi possível carregar o motor 3D. Verifique a conexão e recarregue.</div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
